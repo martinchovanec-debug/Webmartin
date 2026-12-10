@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHONEVERSE</title><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<header class="glass"><a class="logo" href="#home"><img src="pictures/logo.svg" alt="" width="28">PHONEVERSE</a>
+<nav id="nav"><a href="#katalog">Katalog</a><a href="#studio">Konfigurátor</a><a href="#generator">Generátor</a><a href="#porovnani">Porovnání</a></nav>
+<button id="theme" aria-label="Přepnout světlý a tmavý režim">◐</button><button id="burger" aria-label="Menu" aria-expanded="false">☰</button></header>
+<main>
+<section id="home" class="hero"><div><h1>PHONEVERSE</h1><p>Prohlédněte si telefony, porovnejte je a navrhněte si vlastní.</p><a class="btn" href="#katalog">Prozkoumat telefony</a></div><img src="hero.svg" alt="Render moderního smartphonu zepředu a zezadu" width="420" height="520"></section>
+<section id="katalog" class="reveal"><h2>Katalog telefonů</h2>
+<div class="filters glass"><input id="q" type="search" placeholder="Hledat název nebo čip" aria-label="Hledat"><select id="brand" aria-label="Značka"><option value="">Všechny značky</option><option>Apple</option><option>Samsung</option><option>Xiaomi</option><option>Google</option></select>
+<label>Do <output id="out"></output><input id="price" type="range" min="10000" max="40000" step="1000" value="40000"></label><button id="favs" aria-pressed="false">♥ Oblíbené (<span id="count">0</span>)</button></div>
+<div id="grid" class="grid"></div></section>
+<section id="studio" class="reveal"><h2>Konfigurátor</h2><div class="split"><div id="preview" class="stage glass"></div>
+<form id="cfg" class="glass"><label>Barva těla<input type="color" name="c" value="#4c3a8f"></label><label>Barva rámu<input type="color" name="frame" value="#a5b4fc"></label>
+<label>Zadní strana<select name="back"><option value="matte">Matná</option><option value="gloss">Lesklá</option><option value="gradient">Gradient</option><option value="carbon">Karbon</option></select></label>
+<label>Tapeta<select name="wall"><option value="aurora">Polární záře</option><option value="sunset">Západ slunce</option><option value="orbit">Orbit</option></select></label>
+<label>Fotoaparát<select name="cam"><option value="square">Čtvercový modul</option><option value="column">Svislý</option><option value="bar">Vodorovná lišta</option><option value="circle">Kruhový</option></select></label>
+<label>Počet objektivů<input type="range" name="n" min="1" max="5" value="3"></label><button type="button" id="save" class="btn">Stáhnout návrh (PNG)</button></form></div></section>
+<section id="generator" class="reveal"><h2>Generátor návrhů z textu</h2><p>Funguje lokálně podle klíčových slov (barvy, počet foťáků, rám, tvar modulu, povrch). Nejde o umělou inteligenci.</p>
+<form id="gen" class="glass"><textarea id="prompt" rows="3" aria-label="Popis telefonu">Vytvoř futuristický černý telefon s pěti fotoaparáty a fialovým titanovým rámem.</textarea><button class="btn">Vytvořit návrh</button></form>
+<p id="found" aria-live="polite"></p><div id="result" class="stage"></div><button id="toStudio" class="btn" hidden>Upravit v konfigurátoru</button></section>
+<section id="porovnani" class="reveal"><h2>Porovnání</h2><div class="filters glass"><select id="a" aria-label="První telefon"></select><select id="b" aria-label="Druhý telefon"></select></div><div class="scroll glass"><table id="table"></table></div></section>
+</main>
+<dialog id="detail" class="glass"></dialog>
+<footer>PHONEVERSE. Ceny a parametry jsou orientační ukázková data, obrázky jsou ilustrační. <a href="#home">Zpět nahoru</a></footer>
+<script src="script.js"></script></body></html>
